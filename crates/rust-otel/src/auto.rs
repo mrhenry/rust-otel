@@ -550,6 +550,7 @@ impl EngineBuilder {
 	}
 }
 
+#[must_use]
 pub struct Engine {
 	trace_provider: SdkTracerProvider,
 	meter_provider: SdkMeterProvider,
