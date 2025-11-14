@@ -1,0 +1,7 @@
+{
+	"rules": [
+		{
+			"ALLOW": "mrhenry/*"
+		}
+	]
+}
