@@ -1,0 +1,62 @@
+[package]
+name = "rust-otel"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+reqwest-multipart = ["reqwest", "reqwest/multipart"]
+default = []
+http = ["dep:http"]
+tower = [
+	"dep:tower-layer",
+	"dep:tower-service",
+	"dep:http",
+	"dep:http-body",
+	"dep:pin-project",
+	"http",
+]
+axum = ["tower", "dep:axum"]
+reqwest = [
+	"dep:tower-layer",
+	"dep:tower-service",
+	"dep:reqwest",
+	"dep:http",
+	"dep:serde",
+	"tower",
+]
+reqwest-json = ["reqwest", "reqwest/json"]
+
+[dependencies]
+color-eyre = "*"
+opentelemetry = "*"
+opentelemetry_sdk = "*"
+opentelemetry-otlp = { version = "*", features = ["grpc-tonic"] }
+opentelemetry-semantic-conventions = { version = "*", features = [
+	"semconv_experimental",
+] }
+opentelemetry-stdout = "*"
+tracing = "*"
+tracing-error = "*"
+tracing-logfmt = "*"
+tracing-opentelemetry = "*"
+tracing-subscriber = { version = "*", features = ["env-filter", "json"] }
+
+# integrations
+async-trait = { version = "*", optional = true }
+axum = { version = "*", optional = true }
+http = { version = "*", optional = true }
+http-body = { version = "*", optional = true }
+pin-project = { version = "*", optional = true }
+reqwest = { version = "*", optional = true }
+reqwest-middleware = { version = "*", optional = true }
+serde = { version = "*", optional = true }
+tower-layer = { version = "*", optional = true }
+tower-service = { version = "*", optional = true }
+
+[dependencies.opentelemetry-appender-tracing]
+version = "*"
+features = ["experimental_use_tracing_span_context"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
