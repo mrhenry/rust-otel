@@ -73,11 +73,13 @@ fn install(builder: EngineBuilder) -> color_eyre::Result<Engine> {
 	let temporality = {
 		builder
 			.temporality
-			.or_else(|| match &*std::env::var("OTEL_TEMPORALITY").ok()? {
-				"delta" => Some(Temporality::Delta),
-				"lowmemory" => Some(Temporality::LowMemory),
-				"cumulative" => Some(Temporality::Cumulative),
-				_ => None,
+			.or_else(|| {
+				match &*std::env::var("OTEL_EXPORTER_OTLP_METRICS_TEMPORALITY_PREFERENCE").ok()? {
+					"delta" => Some(Temporality::Delta),
+					"lowmemory" => Some(Temporality::LowMemory),
+					"cumulative" => Some(Temporality::Cumulative),
+					_ => None,
+				}
 			})
 			.unwrap_or_default()
 	};
