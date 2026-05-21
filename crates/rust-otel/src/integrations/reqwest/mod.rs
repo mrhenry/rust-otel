@@ -737,6 +737,8 @@ pub mod builder {
 		/// # Errors
 		/// This method will fail if the object you provide cannot be serialized
 		/// into a query string.
+		#[cfg(feature = "reqwest-query")]
+		#[cfg_attr(docsrs, doc(cfg(feature = "reqwest-query")))]
 		pub fn query<T: Serialize + ?Sized>(self, query: &T) -> RequestBuilder<S> {
 			Self {
 				inner: self.inner.query(query),
@@ -779,6 +781,8 @@ pub mod builder {
 		///
 		/// This method fails if the passed value cannot be serialized into
 		/// url encoded format
+		#[cfg(feature = "reqwest-form")]
+		#[cfg_attr(docsrs, doc(cfg(feature = "reqwest-form")))]
 		pub fn form<T: Serialize + ?Sized>(self, form: &T) -> RequestBuilder<S> {
 			Self {
 				inner: self.inner.form(form),
@@ -801,22 +805,6 @@ pub mod builder {
 		pub fn json<T: Serialize + ?Sized>(self, json: &T) -> RequestBuilder<S> {
 			Self {
 				inner: self.inner.json(json),
-				..self
-			}
-		}
-
-		// This was a shell only meant to help with rendered documentation.
-		// However, docs.rs can now show the docs for the wasm platforms, so this
-		// is no longer needed.
-		//
-		// You should not otherwise depend on this function. It's deprecation
-		// is just to nudge people to reduce breakage. It may be removed in a
-		// future patch version.
-		#[doc(hidden)]
-		#[cfg_attr(target_arch = "wasm32", deprecated)]
-		pub fn fetch_mode_no_cors(self) -> RequestBuilder<S> {
-			Self {
-				inner: self.inner.fetch_mode_no_cors(),
 				..self
 			}
 		}

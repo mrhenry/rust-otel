@@ -5,6 +5,8 @@ edition = "2024"
 
 [features]
 reqwest-multipart = ["reqwest", "reqwest/multipart"]
+reqwest-query = ["reqwest", "reqwest/query"]
+reqwest-form = ["reqwest", "reqwest/form"]
 default = []
 http = ["dep:http"]
 tower = [
@@ -46,7 +48,7 @@ axum = { version = "*", optional = true }
 http = { version = "*", optional = true }
 http-body = { version = "*", optional = true }
 pin-project = { version = "*", optional = true }
-reqwest = { version = "*", optional = true }
+reqwest = { version = "*", optional = true, features = ["query"] }
 reqwest-middleware = { version = "*", optional = true }
 serde = { version = "*", optional = true }
 tower-layer = { version = "*", optional = true }
