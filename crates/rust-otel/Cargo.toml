@@ -30,7 +30,6 @@ reqwest-json = ["reqwest", "reqwest/json"]
 color-eyre = "*"
 opentelemetry = "*"
 opentelemetry_sdk = "*"
-opentelemetry-otlp = { version = "*", features = ["grpc-tonic"] }
 opentelemetry-semantic-conventions = { version = "*", features = [
 	"semconv_experimental",
 ] }
@@ -55,7 +54,11 @@ tower-service = { version = "*", optional = true }
 
 [dependencies.opentelemetry-appender-tracing]
 version = "*"
-features = ["experimental_use_tracing_span_context"]
+features = []
+
+[dependencies.opentelemetry-otlp]
+version = "*"
+features = ["grpc-tonic", "http-json"]
 
 [package.metadata.docs.rs]
 all-features = true
