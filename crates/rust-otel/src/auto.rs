@@ -272,6 +272,7 @@ fn install(builder: EngineBuilder) -> color_eyre::Result<Engine> {
 						.with_tonic()
 						.with_protocol(opentelemetry_otlp::Protocol::Grpc)
 						.build()?,
+					_ => break 'provider None,
 				};
 
 				builder.with_batch_exporter(exporter)
@@ -398,6 +399,7 @@ fn install(builder: EngineBuilder) -> color_eyre::Result<Engine> {
 						.with_tonic()
 						.with_protocol(opentelemetry_otlp::Protocol::Grpc)
 						.build()?,
+					_ => break 'provider None,
 				};
 
 				builder.with_periodic_exporter(exporter)
@@ -456,6 +458,7 @@ fn install(builder: EngineBuilder) -> color_eyre::Result<Engine> {
 						.with_tonic()
 						.with_protocol(opentelemetry_otlp::Protocol::Grpc)
 						.build()?,
+					_ => break 'provider None,
 				};
 
 				builder.with_log_processor({
